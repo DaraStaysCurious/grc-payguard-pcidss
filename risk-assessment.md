@@ -146,13 +146,19 @@ management controls.
 
 ## Risk Scoring
 
+**How the level is set:** each rating converts to points
+(Very Low = 1, Low = 2, Moderate = 3, High = 6, Very High = 10).
+Likelihood, Exposure and Impact points are multiplied.
+180 or more is Very High, 100–179 is High, 30–99 is Moderate,
+and under 30 is Low.
+
 | Risk | Likelihood | Exposure | Impact | Risk Level |
 |------|-----------|---------|--------|-----------|
 | PAN capture in debug logs | High | High | Very High | **Very High** |
 | CDE segmentation failure | Moderate | High | Very High | **Very High** |
 | Shared accounts — CDE breach | High | High | Very High | **Very High** |
 | Uncontrolled production change | High | High | High | **Very High** |
-| External attack — overdue pentest | Moderate | High | Very High | **High** |
+| External attack — overdue pentest | Moderate | High | Very High | **Very High** |
 | Stripe compliance unverified | Low | High | Very High | **High** |
 | Developer security training absent | High | High | Moderate | **High** |
 | Log retention undefined | Moderate | High | Moderate | **Moderate** |
@@ -179,7 +185,7 @@ remediation activity begins.**
 
 **Dara Thomas** — GRC Analyst & Consultant | Human-Centered Risk & Compliance
 
-[LinkedIn](YOUR_LINKEDIN_URL) · dara.thomas.grc@gmail.com · [GitHub Portfolio](https://github.com/DaraStaysCurious)
+[LinkedIn](https://www.linkedin.com/in/darafthomas/) · dara.thomas.grc@gmail.com · [GitHub Portfolio](https://github.com/DaraStaysCurious)
 
 ---
 

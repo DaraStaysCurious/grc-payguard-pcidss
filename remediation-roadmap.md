@@ -62,7 +62,7 @@ developers route around is not a compliant control.
 | 2 | Resolve CDE logging gaps — unresolved 18 months | Engineering Lead | Medium | 10.2 |
 | 3 | Eliminate shared service accounts — enforce unique IDs | Engineering Lead | Medium | 8.2 |
 | 4 | Enforce MFA on all CDE access points | Engineering Lead | Low | 8.3–8.4 |
-| 5 | Audit all debug logs for PAN capture — sanitize immediately | Engineering Lead | Medium | 3.3, 3.5 |
+| 5 | Audit all debug logs for PAN capture — contain, preserve evidence, then sanitize | Engineering Lead | Medium | 3.3, 3.5 |
 | 6 | Review and document customer dashboard CDE connection | Head of Engineering | Medium | 1.3, 1.4 |
 | 7 | Establish incident response plan | CTO + Legal | Medium | 12.10 |
 

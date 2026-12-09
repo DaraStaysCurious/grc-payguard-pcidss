@@ -172,7 +172,7 @@ remediation activity begins.**
 
 | Priority | Finding | Rationale |
 |----------|---------|-----------|
-| 1 | Audit all logs for PAN capture — sanitize immediately | Silent violation that may already exist — must be confirmed before QSA audit |
+| 1 | Audit all logs for PAN capture — contain, preserve evidence, then sanitize | Silent violation that may already exist — must be confirmed before QSA audit |
 | 2 | Commission penetration test immediately | PayGuard cannot pass without current pentest results — 8-month deadline |
 | 3 | Verify CDE network segmentation independently | Assumed segmentation is not compliant segmentation |
 | 4 | Eliminate shared service accounts — enforce individual IDs + MFA | PCI DSS Requirement 8 violation — QSA will flag immediately |

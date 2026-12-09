@@ -5,6 +5,11 @@
 
 ---
 
+> **Note:** PayGuard Financial Technologies is a fictional company. Its people,
+> interviews, bank deadline and business figures are invented for this case study.
+> Stripe is a real company; its role as PayGuard's token vault is part of the
+> scenario.
+
 ## Table of Contents
 - [Executive Summary](#executive-summary)
 - [Why This Assessment Is Distinctive](#why-this-assessment-is-distinctive)
@@ -18,11 +23,11 @@
 ## Executive Summary
 
 PayGuard Financial Technologies processes $2.4B in annual payment
-volume for 350 mid-market businesses. In 8 months they cross the
-PCI DSS Level 1 threshold — triggering a mandatory QSA audit they
-are not currently ready for.
+volume for 350 mid-market businesses. As a service provider it is already
+PCI DSS Level 1, but it has only ever self-assessed. Its acquiring
+bank has given it 8 months to pass a QSA audit it is not ready for.
 
-This project documents a full PCI DSS v4.0 readiness assessment
+This project documents a full PCI DSS v4.0.1 readiness assessment
 with NIST 800-30 risk methodology applied throughout. The assessment
 evaluates both technical compliance gaps and the human behavior
 patterns that determine whether payment security controls work in
@@ -65,7 +70,7 @@ Austin TX, AWS multi-region, $2.4B annual payment volume
 
 | Framework | Purpose |
 |-----------|---------|
-| PCI DSS v4.0 | Primary compliance framework — 12 requirements |
+| PCI DSS v4.0.1 | Primary compliance framework — 12 requirements |
 | NIST 800-30 | Underlying risk assessment methodology |
 | NIST CSF 2.0 | High-level security posture mapping |
 
@@ -89,7 +94,7 @@ Austin TX, AWS multi-region, $2.4B annual payment volume
 | `README.md` | Project overview and assessment framing | ✅ Complete |
 | [`scope-and-context.md`](scope-and-context.md) | Company profile, CDE definition, stakeholder map | ✅ Complete |
 | [`risk-assessment.md`](risk-assessment.md) | NIST 800-30 threat and vulnerability analysis | ✅ Complete |
-| [`pci-dss-gap-analysis.md`](pci-dss-gap-analysis.md) | All 12 PCI DSS v4.0 requirements assessed | ✅ Complete |
+| [`pci-dss-gap-analysis.md`](pci-dss-gap-analysis.md) | All 12 PCI DSS v4.0.1 requirements assessed | ✅ Complete |
 | [`network-segmentation-review.md`](network-segmentation-review.md) | CDE isolation analysis and compensating controls | ✅ Complete |
 | [`remediation-roadmap.md`](remediation-roadmap.md) | Prioritized findings with effort/impact matrix | ✅ Complete |
 | [`executive-summary.md`](executive-summary.md) | Board-ready one-pager — audit timeline and business case | ✅ Complete |
@@ -99,7 +104,7 @@ Austin TX, AWS multi-region, $2.4B annual payment volume
 ## Key Findings Preview
 
 - **Critical:** Penetration test overdue by 12 months — QSA will
-  flag immediately; Level 1 audit cannot proceed without current
+  flag immediately; PayGuard cannot pass the audit without current
   pentest results
 - **Critical:** Logging gaps in CDE identified in prior SAQ —
   unresolved after 18 months; open finding entering QSA audit

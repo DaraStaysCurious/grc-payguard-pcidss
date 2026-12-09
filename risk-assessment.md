@@ -135,7 +135,7 @@ management controls.
 | MFA not enforced on all CDE access | Technical | Unauthorized access | Critical |
 | Change management bypassed regularly | Process | Uncontrolled changes | High |
 | No compensating controls for bypass behavior | Process | Uncontrolled changes | High |
-| Stripe BAA and PCI compliance not verified | Process | Third-party risk | High |
+| Stripe's PCI Attestation of Compliance not verified | Process | Third-party risk | High |
 | Security team understaffed for threat surface | Organizational | All categories | High |
 | Customer dashboard CDE connection unreviewed | Technical | Segmentation failure | High |
 | No formal developer security training | People | PAN capture | High |
@@ -173,7 +173,7 @@ remediation activity begins.**
 | Priority | Finding | Rationale |
 |----------|---------|-----------|
 | 1 | Audit all logs for PAN capture — sanitize immediately | Silent violation that may already exist — must be confirmed before QSA audit |
-| 2 | Commission penetration test immediately | QSA cannot proceed without current pentest results — 8-month deadline |
+| 2 | Commission penetration test immediately | PayGuard cannot pass without current pentest results — 8-month deadline |
 | 3 | Verify CDE network segmentation independently | Assumed segmentation is not compliant segmentation |
 | 4 | Eliminate shared service accounts — enforce individual IDs + MFA | PCI DSS Requirement 8 violation — QSA will flag immediately |
 
@@ -189,5 +189,5 @@ remediation activity begins.**
 
 ---
 
-*Part of the [grc-payguard-pcidss](../README.md) repository.*
+*Part of the [grc-payguard-pcidss](README.md) repository.*
 *Next: [pci-dss-gap-analysis.md](pci-dss-gap-analysis.md)*

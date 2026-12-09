@@ -1,4 +1,4 @@
-# PCI DSS v4.0 Gap Analysis
+# PCI DSS v4.0.1 Gap Analysis
 > All 12 requirements apply. There are no exclusions.
 > The question is not whether PayGuard must comply —
 > it's how far they have to go to get there.
@@ -22,10 +22,10 @@
 
 ## Executive Summary
 
-PayGuard is partially compliant with PCI DSS v4.0. Tokenization
+PayGuard is partially compliant with PCI DSS v4.0.1. Tokenization
 is in place, network segmentation exists, and basic security
 controls are operational. However, four critical gaps will result
-in immediate QSA findings if unresolved before the Level 1 audit:
+in immediate QSA findings if unresolved before the QSA audit:
 an unresolved logging gap, an overdue penetration test, shared
 service accounts in the CDE, and unaudited debug logs with
 potential PAN capture.
@@ -34,9 +34,9 @@ potential PAN capture.
 
 | Status | Count | Percentage |
 |--------|-------|-----------|
-| ✅ Compliant | 4 | 33% |
-| ⚠️ Partially compliant | 6 | 50% |
-| ❌ Non-compliant | 2 | 17% |
+| ✅ Compliant | 2 | 17% |
+| ⚠️ Partially compliant | 7 | 58% |
+| ❌ Non-compliant | 3 | 25% |
 
 ---
 
@@ -81,9 +81,9 @@ boundary ambiguity.
 | 2.1 — Processes for managing secure configurations defined | None | No configuration management process |
 | 2.2 — System components configured and managed securely | Partial — informal | No formal configuration baselines documented |
 | 2.3 — Wireless environments secured | N/A — AWS hosted | Not applicable |
-| 2.4 — Inventory of system components maintained | Partial | Asset inventory completed — this engagement |
-| 2.5 — Default passwords changed | Unknown | Not formally verified across all CDE components |
-| 2.6 — Non-console administrative access secured | Partial | MFA not enforced on all administrative access |
+| 12.5.1 — Inventory of system components maintained | Partial | Asset inventory completed — this engagement |
+| 2.2.2 — Vendor default accounts managed | Unknown | Not formally verified across all CDE components |
+| 2.2.7 — Non-console administrative access encrypted | Unknown | Not formally verified across all CDE components |
 
 ---
 
@@ -98,8 +98,8 @@ boundary ambiguity.
 | 3.1 — Processes for protecting stored account data defined | None | No formal data retention and deletion policy |
 | 3.2 — Storage of account data minimized | Stripe tokenization in place | PANs not stored in primary database |
 | 3.3 — Sensitive authentication data not stored | Unknown | Debug logs not audited — potential CVV/PAN capture |
-| 3.4 — PAN rendered unreadable | Tokenization via Stripe | PANs in Stripe vault — not in PayGuard database |
-| 3.5 — Primary account numbers secured | Partial | Debug log audit required to confirm no plain text PANs |
+| 3.4 — Display and copying of full PAN restricted | Unknown | Masking and copy restrictions not verified |
+| 3.5 — PAN secured wherever stored | Tokenization via Stripe | Debug log audit required to confirm no plain text PANs |
 | 3.6 — Cryptographic keys secured | Stripe manages — unverified | Stripe key management not formally reviewed |
 | 3.7 — Key management policies defined | None | No formal cryptography or key management policy |
 
@@ -117,11 +117,12 @@ be confirmed.
 |----------------|---------------|-----|
 | 4.1 — Processes for protecting data in transit defined | TLS implemented | Formal policy needed but controls in place |
 | 4.2 — PANs protected during transmission | TLS 1.2+ enforced | No gaps identified |
-| 4.3 — End-user messaging technologies secured | N/A | Not applicable to PayGuard's environment |
+| 4.2.2 — PAN secured if sent by end-user messaging | N/A | Not applicable to PayGuard's environment |
 
 **Note:** Requirement 4 is PayGuard's strongest area — TLS
 encryption is consistently implemented across all transmission
-points. This is the only fully compliant requirement.
+points. Requirement 9 is the only other
+fully compliant requirement.
 
 ---
 
@@ -146,10 +147,10 @@ points. This is the only fully compliant requirement.
 
 | Sub-requirement | Current state | Gap |
 |----------------|---------------|-----|
-| 6.1 — Security vulnerabilities identified and managed | None | No vulnerability management program |
+| 6.1 — Processes for secure systems and software defined | None | No documented processes |
 | 6.2 — Bespoke software developed securely | None | No secure development lifecycle |
-| 6.3 — Web-facing applications protected | Partial — WAF in place | WAF rules not formally reviewed or updated |
-| 6.4 — Public-facing web applications protected against attacks | Partial | No formal application security testing program |
+| 6.3 — Security vulnerabilities identified and addressed | None | No vulnerability management program |
+| 6.4 — Public-facing web applications protected against attacks | Partial — WAF in place | WAF rules not reviewed; no application security testing program |
 | 6.5 — Changes to system components managed securely | ❌ Active violation | Change management bypassed regularly by engineering team |
 
 **Key gap:** Requirement 6.5 is an active violation — not a
@@ -182,8 +183,8 @@ cultural, and ongoing. This will be a primary QSA finding.
 | 8.2 — User identification and authentication managed | ❌ Active violation | Shared service accounts in use — violates unique ID requirement |
 | 8.3 — User authentication strengthened | ❌ Active violation | MFA not enforced on all CDE access |
 | 8.4 — MFA implemented for all access to CDE | ❌ Active violation | Multiple CDE access points without MFA |
-| 8.5 — Application and system accounts managed | None | No formal service account management program |
-| 8.6 — System and application accounts managed | Partial | Service account inventory incomplete |
+| 8.5 — MFA systems configured to prevent misuse | Unknown | MFA configuration not verified |
+| 8.6 — Application and system accounts managed | Partial | Service account inventory incomplete; no formal management program |
 
 **Key gap:** Requirement 8 has three active violations —
 shared accounts, missing MFA, and no identity management
@@ -202,8 +203,8 @@ and will generate multiple QSA findings.
 |----------------|---------------|-----|
 | 9.1 — Physical security controls defined | AWS responsible | AWS handles data center physical security |
 | 9.2 — Physical access to CDE controlled | AWS responsible | Not applicable — cloud hosted |
-| 9.3 — Physical access for personnel managed | Hybrid office | Basic physical access controls in place |
-| 9.4 — Visitor access managed | N/A — remote first | Minimal physical office presence |
+| 9.3 — Physical access for personnel and visitors authorized | Hybrid office | Basic physical access controls in place |
+| 9.4 — Media with cardholder data protected | N/A — cloud hosted | Not applicable |
 | 9.5 — Point-of-interaction devices protected | N/A | PayGuard doesn't manage physical payment terminals |
 
 **Note:** Like OccuSafe, PayGuard's cloud-first architecture
@@ -243,13 +244,13 @@ a QSA audit. It will be the first thing a QSA examines.
 | 11.1 — Processes for security testing defined | None | No formal security testing program |
 | 11.2 — Wireless access points managed | N/A — AWS hosted | Not applicable |
 | 11.3 — External and internal vulnerabilities managed | None | No vulnerability scanning program |
-| 11.4 — External and internal penetration testing | ❌ Overdue 12 months | Last pentest 24 months ago — QSA requires annual |
+| 11.4 — External and internal penetration testing | ❌ Overdue 12 months | Last pentest 24 months ago — due every 12 months, and segmentation testing every 6 months for service providers |
 | 11.5 — Network intrusions and unexpected file changes detected | None | No IDS/IPS or file integrity monitoring |
 | 11.6 — Unauthorized changes to payment pages detected | None | No change detection on customer-facing payment components |
 
 **Key gap:** Requirement 11.4 is an immediate QSA blocker.
-A QSA audit cannot proceed without current penetration test
-results. This must be commissioned immediately.
+PayGuard cannot pass a QSA audit without current penetration
+test results. This must be commissioned immediately.
 
 ---
 
@@ -257,7 +258,7 @@ results. This must be commissioned immediately.
 
 ### Requirement 12: Support information security with policies
 
-**Status: ✅ Compliant — Partial**
+**Status: ⚠️ Partially compliant**
 
 | Sub-requirement | Current state | Gap |
 |----------------|---------------|-----|
@@ -269,14 +270,14 @@ results. This must be commissioned immediately.
 | 12.6 — Security awareness program | None | No security awareness training program |
 | 12.7 — Personnel screened | Partial | No formal background screening for CDE-access roles |
 | 12.8 — Third-party risks managed | None | Stripe compliance not formally verified and documented |
-| 12.9 — Third-party service providers acknowledge responsibility | None | No formal acknowledgment from Stripe or other vendors |
+| 12.9 — Service providers acknowledge their responsibility to customers | None | PayGuard gives its customers no written acknowledgment; none on file from Stripe |
 | 12.10 — Incident response plan implemented | None | No incident response plan |
 
 ---
 
 ## Compliance Summary
 
-**PayGuard PCI DSS v4.0 compliance at a glance:**
+**PayGuard PCI DSS v4.0.1 compliance at a glance:**
 
 | Requirement | Topic | Status |
 |-------------|-------|--------|
@@ -303,6 +304,7 @@ results. This must be commissioned immediately.
 | Enforce MFA on all CDE access | 8.3–8.4 | Within 30 days |
 | Audit debug logs for PAN capture | 3.3, 3.5 | Within 30 days |
 | Address change management bypass | 6.5 | Within 60 days |
+| Establish incident response plan | 12.10 | Within 30 days |
 
 ---
 
@@ -314,5 +316,5 @@ results. This must be commissioned immediately.
 
 ---
 
-*Part of the [grc-payguard-pcidss](../README.md) repository.*
+*Part of the [grc-payguard-pcidss](README.md) repository.*
 *Next: [network-segmentation-review.md](network-segmentation-review.md)*

@@ -5,6 +5,11 @@
 
 ---
 
+> **Note:** PayGuard Financial Technologies is a fictional company. Its people,
+> interviews, bank deadline and business figures are invented for this case study.
+> Stripe is a real company; its role as PayGuard's token vault is part of the
+> scenario.
+
 ## Table of Contents
 - [Company Profile](#company-profile)
 - [PCI DSS Compliance Level](#pci-dss-compliance-level)
@@ -37,10 +42,10 @@ PayGuard's payment infrastructure directly into their own products.
 | **Security team** | 2 people — one security engineer, one GRC analyst |
 
 **Why this assessment now:**
-PayGuard will cross the PCI DSS Level 1 threshold — 6M+
-transactions annually — within 8 months. Level 1 requires a
-mandatory annual QSA audit. PayGuard must be audit-ready before
-that threshold is crossed.
+PayGuard handles payments for other businesses, which makes it a
+PCI DSS service provider. It is already Level 1 but has only ever
+self-assessed. Its acquiring bank has given it 8 months to pass an
+audit by a Qualified Security Assessor (QSA).
 
 **Prior finding:**
 SAQ D completed 18 months ago identified logging gaps in the CDE.
@@ -53,20 +58,22 @@ audit if not addressed.
 
 **Understanding PayGuard's compliance obligations:**
 
-| Level | Transaction volume | Requirement |
-|-------|-------------------|-------------|
-| Level 1 | 6M+ transactions/year | Annual QSA audit + quarterly network scans |
-| **Level 2** | **1M–6M transactions/year** | **Annual SAQ + quarterly network scans** |
-| Level 3 | 20K–1M transactions/year | Annual SAQ + quarterly network scans |
-| Level 4 | < 20K transactions/year | Annual SAQ recommended |
+PayGuard is a **service provider**, so service provider levels apply,
+not merchant levels. Thresholds below are Visa's; other card brands
+set their own.
 
-**PayGuard is currently Level 2 — transitioning to Level 1
-within 8 months.**
+| Level | Visa transactions per year | Validation |
+|-------|---------------------------|------------|
+| **Level 1** | **More than 300,000** | **Annual Report on Compliance by a QSA + quarterly network scans** |
+| Level 2 | 300,000 or fewer | Annual SAQ D for Service Providers + quarterly network scans |
 
-The transition from SAQ self-assessment to QSA audit is
-significant. A QSA auditor will independently verify every
-control — not just review self-reported compliance. The logging
-gap that passed SAQ will not pass a QSA.
+**PayGuard is already Level 1.** Its last validation was a
+self-assessment (SAQ D) 18 months ago.
+
+The move from self-assessment to QSA audit is significant. A QSA
+independently verifies controls rather than relying on self-reported
+compliance. The logging gap left open after the self-assessment will
+not pass a QSA.
 
 ---
 
@@ -164,8 +171,8 @@ PCI DSS requirements.
 
 | Constraint | Impact |
 |------------|--------|
-| 8-month Level 1 deadline | Remediation roadmap must be aggressive — no low-priority deferrals |
-| Penetration test overdue 12 months | QSA will require current pentest before audit proceeds |
+| 8-month bank deadline for QSA audit | Remediation roadmap must be aggressive — no low-priority deferrals |
+| Penetration test overdue 12 months | PayGuard cannot pass the QSA audit without a current pentest |
 | Logging gap unresolved 18 months | Open finding from prior SAQ — elevated scrutiny in QSA |
 | Head of Engineering bypass behavior | Change management controls at risk of being routed around |
 | Stripe token vault — third party | Stripe's PCI compliance status must be verified and documented |
@@ -181,5 +188,5 @@ PCI DSS requirements.
 
 ---
 
-*Part of the [grc-payguard-pcidss](../README.md) repository.*
+*Part of the [grc-payguard-pcidss](README.md) repository.*
 *Next: [risk-assessment.md](risk-assessment.md)*

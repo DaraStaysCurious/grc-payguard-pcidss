@@ -1,3 +1,25 @@
+# Network Segmentation Review
+> Segmentation is what keeps the rest of the network out of PCI scope.
+> PayGuard assumes its boundary works. It has not proven it.
+
+---
+
+## Table of Contents
+- [Segmentation Overview](#segmentation-overview)
+- [Segmentation Verification Status](#segmentation-verification-status)
+- [Identified Boundary Risks](#identified-boundary-risks)
+- [Compensating Controls](#compensating-controls)
+- [Remediation Requirements](#remediation-requirements)
+- [Contact](#contact)
+
+---
+
+## Segmentation Overview
+
+This review examines how PayGuard's Cardholder Data Environment (CDE)
+is separated from the rest of its network, and whether that separation
+has been verified.
+
 **Segmentation mechanism:** AWS VPC with security groups and
 network ACLs controlling traffic between CDE and non-CDE segments.
 
@@ -10,11 +32,11 @@ connection from CDE to Stripe's infrastructure for tokenization.
 
 | Verification activity | Required frequency | Last performed | Status |
 |-----------------------|-------------------|----------------|--------|
-| Penetration test — segmentation validation | Annual | 24 months ago | ❌ Overdue |
+| Penetration test — segmentation validation | Every 6 months for service providers (11.4.6) | 24 months ago | ❌ Overdue |
 | Firewall rule review | Every 6 months | Unknown | ❌ Unknown |
 | Network ACL review | Every 6 months | Unknown | ❌ Unknown |
 | Security group audit | Annual | Unknown | ❌ Unknown |
-| CDE scope confirmation | Annual | 18 months ago (SAQ) | ⚠️ Outdated |
+| CDE scope confirmation | Every 6 months for service providers (12.5.2.1) | 18 months ago (SAQ) | ❌ Overdue |
 
 **Current segmentation assurance level: None.**
 All verification activities are either overdue or status unknown.
@@ -120,5 +142,5 @@ compensating controls.
 
 ---
 
-*Part of the [grc-payguard-pcidss](../README.md) repository.*
+*Part of the [grc-payguard-pcidss](README.md) repository.*
 *Next: [remediation-roadmap.md](remediation-roadmap.md)*
